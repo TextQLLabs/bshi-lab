@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: harborline
+    description: Synthetic Harborline claims and payments, inspected through connector 32366.
+    database: "{{ env_var('HARBORLINE_SOURCE_PROJECT', 'textql-demo') }}"
+    schema: "{{ env_var('HARBORLINE_SOURCE_DATASET', 'pc_insurance_loss_ratio') }}"
+    tables:
+      - name: claims
+        description: Current claim master. One row per claim_id; financial fields are current balances.
+        columns:
+          - name: claim_id
+            data_tests: [unique, not_null]
+      - name: claim_payments
+        description: Payment ledger. One row per payment_id, including signed corrections.
+        columns:
+          - name: payment_id
+            data_tests: [unique, not_null]
+          - name: claim_id
+            data_tests: [not_null]
+
+  - name: harborline_demo_inputs
+    description: Inputs reserved for the factory demo; no models depend on these tables yet.
+    database: "{{ env_var('HARBORLINE_SOURCE_PROJECT', 'textql-demo') }}"
+    schema: "{{ env_var('HARBORLINE_SOURCE_DATASET', 'pc_insurance_loss_ratio') }}"
+    tables:
+      - name: stg_claims_daily
+      - name: stg_claim_payments_cdc
+      - name: lgcy_clm_master
+      - name: lgcy_pay_hist
+      - name: policies
+      - name: claim_reserve_changes

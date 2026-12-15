@@ -1,0 +1,29 @@
+name: harborline_dbt
+version: 1.0.0
+config-version: 2
+require-dbt-version: [">=1.12.0", "<1.13.0"]
+profile: harborline_dbt
+
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+analysis-paths: [analyses]
+clean-targets: [target, dbt_packages]
+
+models:
+  harborline_dbt:
+    bronze:
+      +schema: bronze
+      +materialized: view
+      +tags: [reference, bronze]
+    silver:
+      +schema: silver
+      +materialized: view
+      +tags: [reference, silver]
+    gold:
+      +schema: gold
+      +materialized: table
+      +tags: [reference, gold]
+
+flags:
+  send_anonymous_usage_stats: false
