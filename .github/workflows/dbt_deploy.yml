@@ -1,9 +1,16 @@
-name: dbt Deploy
+name: Yardi dbt Deploy
 
 on:
   push:
     branches:
       - main
+    paths:
+      - yardi_demo/**
+      - .github/workflows/dbt_deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   dbt-deploy:
@@ -28,7 +35,7 @@ jobs:
       - name: Install packages
         run: dbt deps
 
-      - name: Run models
+      - name: Build seeds, models, and tests
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
@@ -36,14 +43,4 @@ jobs:
           SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
           SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
           SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
-        run: dbt run --target ci
-
-      - name: Run tests
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
-          SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
-          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
-          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
-        run: dbt test --target ci
+        run: dbt build --target ci
