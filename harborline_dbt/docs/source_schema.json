@@ -1,0 +1,430 @@
+{
+  "workspace": "TQL Liberty Mutual",
+  "connector_id": 32366,
+  "database": "textql-demo",
+  "schema": "pc_insurance_loss_ratio",
+  "inspected_on": "2026-12-14",
+  "tables": [
+    {
+      "table": "claims",
+      "columns": [
+        {
+          "name": "claim_id",
+          "type": "utf8"
+        },
+        {
+          "name": "claim_number",
+          "type": "utf8"
+        },
+        {
+          "name": "term_id",
+          "type": "utf8"
+        },
+        {
+          "name": "policy_id",
+          "type": "utf8"
+        },
+        {
+          "name": "policyholder_id",
+          "type": "utf8"
+        },
+        {
+          "name": "line_of_business",
+          "type": "utf8"
+        },
+        {
+          "name": "state",
+          "type": "utf8"
+        },
+        {
+          "name": "county",
+          "type": "utf8"
+        },
+        {
+          "name": "zip_code",
+          "type": "utf8"
+        },
+        {
+          "name": "loss_date",
+          "type": "date32"
+        },
+        {
+          "name": "reported_date",
+          "type": "date32"
+        },
+        {
+          "name": "first_contact_date",
+          "type": "date32"
+        },
+        {
+          "name": "closed_date",
+          "type": "date32"
+        },
+        {
+          "name": "claim_status",
+          "type": "utf8"
+        },
+        {
+          "name": "coverage_code",
+          "type": "utf8"
+        },
+        {
+          "name": "peril_code",
+          "type": "utf8"
+        },
+        {
+          "name": "cause_of_loss",
+          "type": "utf8"
+        },
+        {
+          "name": "is_cat",
+          "type": "bool"
+        },
+        {
+          "name": "cat_event_id",
+          "type": "utf8"
+        },
+        {
+          "name": "claim_unit_id",
+          "type": "utf8"
+        },
+        {
+          "name": "adjuster_id",
+          "type": "utf8"
+        },
+        {
+          "name": "repair_vendor_id",
+          "type": "utf8"
+        },
+        {
+          "name": "drp_repair_flag",
+          "type": "bool"
+        },
+        {
+          "name": "at_fault_party",
+          "type": "utf8"
+        },
+        {
+          "name": "attorney_rep_flag",
+          "type": "bool"
+        },
+        {
+          "name": "litigation_flag",
+          "type": "bool"
+        },
+        {
+          "name": "fnol_channel",
+          "type": "utf8"
+        },
+        {
+          "name": "paid_loss",
+          "type": "float64"
+        },
+        {
+          "name": "paid_alae",
+          "type": "float64"
+        },
+        {
+          "name": "case_reserve_loss",
+          "type": "float64"
+        },
+        {
+          "name": "case_reserve_alae",
+          "type": "float64"
+        },
+        {
+          "name": "incurred_loss",
+          "type": "float64"
+        },
+        {
+          "name": "incurred_loss_and_alae",
+          "type": "float64"
+        },
+        {
+          "name": "subrogation_recovered",
+          "type": "float64"
+        }
+      ]
+    },
+    {
+      "table": "claim_payments",
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "utf8"
+        },
+        {
+          "name": "claim_id",
+          "type": "utf8"
+        },
+        {
+          "name": "payment_date",
+          "type": "date32"
+        },
+        {
+          "name": "payment_type",
+          "type": "utf8"
+        },
+        {
+          "name": "payee_type",
+          "type": "utf8"
+        },
+        {
+          "name": "vendor_id",
+          "type": "utf8"
+        },
+        {
+          "name": "amount",
+          "type": "float64"
+        },
+        {
+          "name": "is_supplement",
+          "type": "bool"
+        },
+        {
+          "name": "approved_by_adjuster_id",
+          "type": "utf8"
+        },
+        {
+          "name": "invoice_number",
+          "type": "utf8"
+        },
+        {
+          "name": "payment_method",
+          "type": "utf8"
+        },
+        {
+          "name": "second_approver_id",
+          "type": "utf8"
+        },
+        {
+          "name": "payment_system",
+          "type": "utf8"
+        }
+      ]
+    },
+    {
+      "table": "lgcy_clm_master",
+      "columns": [
+        {
+          "name": "CLM_NO",
+          "type": "utf8"
+        },
+        {
+          "name": "POL_NO",
+          "type": "utf8"
+        },
+        {
+          "name": "LOB_CD",
+          "type": "utf8"
+        },
+        {
+          "name": "ST_CD",
+          "type": "utf8"
+        },
+        {
+          "name": "LOSS_DT",
+          "type": "utf8"
+        },
+        {
+          "name": "RPT_DT",
+          "type": "utf8"
+        },
+        {
+          "name": "STAT_CD",
+          "type": "utf8"
+        },
+        {
+          "name": "INCURRED_AMT",
+          "type": "float64"
+        },
+        {
+          "name": "PAID_AMT",
+          "type": "float64"
+        },
+        {
+          "name": "CAT_IND",
+          "type": "utf8"
+        },
+        {
+          "name": "ADJ_CD",
+          "type": "utf8"
+        },
+        {
+          "name": "LAST_UPD_TS",
+          "type": "utf8"
+        }
+      ]
+    },
+    {
+      "table": "lgcy_pay_hist",
+      "columns": [
+        {
+          "name": "CLM_REF",
+          "type": "utf8"
+        },
+        {
+          "name": "PAY_DT",
+          "type": "utf8"
+        },
+        {
+          "name": "PAY_AMT",
+          "type": "float64"
+        },
+        {
+          "name": "PAY_TYP",
+          "type": "utf8"
+        },
+        {
+          "name": "VND_NO",
+          "type": "utf8"
+        }
+      ]
+    },
+    {
+      "table": "stg_claims_daily",
+      "columns": [
+        {
+          "name": "claim_id",
+          "type": "utf8"
+        },
+        {
+          "name": "claim_number",
+          "type": "utf8"
+        },
+        {
+          "name": "term_id",
+          "type": "utf8"
+        },
+        {
+          "name": "policy_id",
+          "type": "utf8"
+        },
+        {
+          "name": "policyholder_id",
+          "type": "utf8"
+        },
+        {
+          "name": "line_of_business",
+          "type": "utf8"
+        },
+        {
+          "name": "state",
+          "type": "utf8"
+        },
+        {
+          "name": "county",
+          "type": "utf8"
+        },
+        {
+          "name": "zip_code",
+          "type": "utf8"
+        },
+        {
+          "name": "loss_date",
+          "type": "date32"
+        },
+        {
+          "name": "reported_date",
+          "type": "date32"
+        },
+        {
+          "name": "first_contact_date",
+          "type": "date32"
+        },
+        {
+          "name": "closed_date",
+          "type": "date32"
+        },
+        {
+          "name": "claim_status",
+          "type": "utf8"
+        },
+        {
+          "name": "coverage_code",
+          "type": "utf8"
+        },
+        {
+          "name": "peril_code",
+          "type": "utf8"
+        },
+        {
+          "name": "cause_of_loss",
+          "type": "utf8"
+        },
+        {
+          "name": "is_cat",
+          "type": "bool"
+        },
+        {
+          "name": "cat_event_id",
+          "type": "utf8"
+        },
+        {
+          "name": "claim_unit_id",
+          "type": "utf8"
+        },
+        {
+          "name": "adjuster_id",
+          "type": "utf8"
+        },
+        {
+          "name": "repair_vendor_id",
+          "type": "utf8"
+        },
+        {
+          "name": "drp_repair_flag",
+          "type": "bool"
+        },
+        {
+          "name": "at_fault_party",
+          "type": "utf8"
+        },
+        {
+          "name": "attorney_rep_flag",
+          "type": "bool"
+        },
+        {
+          "name": "litigation_flag",
+          "type": "bool"
+        },
+        {
+          "name": "fnol_channel",
+          "type": "utf8"
+        },
+        {
+          "name": "paid_loss",
+          "type": "float64"
+        },
+        {
+          "name": "paid_alae",
+          "type": "float64"
+        },
+        {
+          "name": "case_reserve_loss",
+          "type": "float64"
+        },
+        {
+          "name": "case_reserve_alae",
+          "type": "float64"
+        },
+        {
+          "name": "incurred_loss",
+          "type": "float64"
+        },
+        {
+          "name": "incurred_loss_and_alae",
+          "type": "float64"
+        },
+        {
+          "name": "subrogation_recovered",
+          "type": "float64"
+        },
+        {
+          "name": "_load_ts",
+          "type": "utf8"
+        }
+      ]
+    }
+  ]
+}
